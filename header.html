@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      .container {
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 0px 20px;
+      }
+      .header-main-menu ul {
+        display: flex;
+        list-style: none;
+        justify-content: space-between;
+        padding: 0px;
+        margin-top: 13px !important;
+      }
+      .header-main-menu ul li a {
+        text-decoration: none;
+        color: #0a1829;
+        font-size: 14px;
+      }
+      .header-main-menu ul li a:hover {
+        color: #4c4edd;
+      }
+      .header-main-logo {
+        transition: 0.1s ease;
+      }
+
+      .header-main-logo:hover {
+        filter: brightness(0) saturate(100%) invert(31%) sepia(84%)
+          saturate(1266%) hue-rotate(223deg) brightness(93%) contrast(95%);
+      }
+
+      /* header sidebar click item */
+
+      /* ── Reset ── */
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      /* ── Hide the checkbox ── */
+      .toggle {
+        display: none;
+      }
+
+      li ul {
+        display: none;
+      }
+
+      .toggle:checked ~ ul {
+        display: block;
+      }
+
+      .toggle:checked ~ label .icon-plus {
+        display: none;
+      }
+      .toggle:checked ~ label .icon-minus {
+        display: inline;
+      }
+
+      .icon-minus {
+        display: none;
+      }
+
+      label {
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      label img {
+        width: 14px;
+        height: 14px;
+      }
+
+      /* POPUP BACKGROUND */
+      .popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        overflow-y: auto;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s;
+      }
+
+      /* SHOW WHEN TARGET */
+      .popup:target {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* POPUP BOX */
+      .popup-content {
+        position: absolute;
+        top: 0%;
+        left: 0%;
+
+        background: #ffffff;
+        padding: 30px;
+        width: 300px;
+        min-height: 100vh;
+      }
+
+      /* CLOSE BUTTON */
+      .close-btn {
+        position: absolute;
+        top: 20px;
+        font-size: 20px;
+        text-decoration: none;
+        color: #000;
+      }
+      .popup-content ul {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        font-size: 24px;
+        font-weight: 600;
+        margin-top: 60px;
+      }
+      .popup-content ul li {
+        list-style: none;
+      }
+      .popup-content ul li a,
+      span {
+        text-decoration: none;
+        text-transform: uppercase;
+        color: #0a1829;
+      }
+      .popup-content ul li a:hover {
+        color: #4c4edd;
+      }
+      .popup-content ul ul {
+        display: none;
+        flex-direction: column;
+        gap: 30px;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 0px;
+        margin-top: 30px;
+        margin-bottom: 10px;
+      }
+      .popup-content ul ul li a {
+        text-decoration: none;
+        text-transform: capitalize;
+        color: #0a1829;
+        margin-bottom: 25px;
+        display: inline-block;
+      }
+
+      .popup-content ul ul li:last-child a {
+        margin-bottom: 0;
+      }
+
+      /* media query */
+      @media (max-width: 950px) {
+        /* POPUP BOX */
+        .popup-content {
+          position: absolute;
+          top: 0%;
+          right: 0%;
+
+          background: #fff;
+          padding: 30px;
+          width: 250px;
+        }
+        .header-logo-are {
+          flex-direction: row-reverse;
+          width: 100% !important;
+          justify-content: space-between !important;
+        }
+        .header-main-menu-area {
+          display: none;
+        }
+      }
+    </style>
+    <section style="border-bottom: 2px solid black; padding: 7px 0px">
+      <div class="container">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            gap: 20px;
+          "
+        >
+          <div
+            class="header-logo-are"
+            style="
+              width: 10%;
+              display: flex;
+              justify-content: start;
+              gap: 20px;
+              align-items: center;
+            "
+          >
+            <a href="#menu-popup"
+              ><img style="max-width: 30px" src="/assets/3 dot.svg" alt=""
+            /></a>
+            <a href="https://mashable.com/"
+              ><img
+                class="header-main-logo"
+                style="max-width: 45px"
+                src="/assets/m icon.svg"
+                alt=""
+            /></a>
+          </div>
+          <div class="header-main-menu-area" style="width: 80%">
+            <div class="header-main-menu">
+              <ul>
+                <li><a href="https://mashable.com/mashable-101-top-creators-2025">The Mashable 101 </a></li>
+                <li><a href="#">Creator Hub </a></li>
+                <li><a href="#">Tech </a></li>
+                <li><a href="#">Science </a></li>
+                <li><a href="#">Life </a></li>
+                <li><a href="#">Social Good </a></li>
+                <li><a href="#">Entertainment </a></li>
+                <li><a href="#">Deals </a></li>
+                <li><a href="#">Shopping </a></li>
+                <li><a href="#">Games </a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div id="menu-popup" class="popup">
+        <div class="popup-content">
+          <div>
+            <div>
+              <a href="#" class="close-btn"
+                ><img
+                  width="15px"
+                  src="https://s3.pushplanet.com/users/e06e83d1689a4bba9b6ee1cbed8a80cc/uploads/4ec13278ef7e4284b4458d9ee9b788f5/xclose.svg"
+                  alt=""
+              /></a>
+            </div>
+            <div style="display: flex; justify-content: center">
+              <img width="50px" src="/assets/m icon.svg" alt="" />
+            </div>
+          </div>
+          <div>
+            <ul style="padding: 0px">
+              <li>
+                <input type="checkbox" id="toggle-mashable" class="toggle" />
+                <a href="#">The Mashable 101</a>
+              </li>
+
+              <li>
+                <input type="checkbox" id="toggle-creator" class="toggle" />
+                <label for="toggle-creator">
+                  <a href="#">Creator Hub</a>
+                </label>
+              </li>
+
+              <li>
+                <input type="checkbox" id="toggle-Tech" class="toggle" />
+                <label for="toggle-Tech">
+                  <span>Tech</span>
+                  <img class="icon-plus" src="/assets/+.svg" alt="+" />
+                  <img class="icon-minus" src="/assets/-.svg" alt="-" />
+                </label>
+                <ul>
+                  <li><a href="#">Apps & Software</a></li>
+                  <li><a href="#">Artificial Intelligence </a></li>
+                  <li><a href="#">Cybersecurity</a></li>
+                  <li><a href="#">Cryptocurrency</a></li>
+                  <li><a href="#">Mobile</a></li>
+                  <li><a href="#">Smart Home </a></li>
+                  <li><a href="#">Social Media </a></li>
+                  <li><a href="#">Tech Industry </a></li>
+                  <li><a href="#">Transportation</a></li>
+                </ul>
+              </li>
+              <li>
+                <input type="checkbox" id="toggle-science" class="toggle" />
+                <label for="toggle-science">
+                  <span>Science</span>
+                  <img class="icon-plus" src="/assets/+.svg" alt="+" />
+                  <img class="icon-minus" src="/assets/-.svg" alt="-" />
+                </label>
+                <ul>
+                  <li><a href="#">Space</a></li>
+                  <li><a href="#">Climate Change </a></li>
+                  <li><a href="#">Environment</a></li>
+                  <li>
+                    <a style="font-weight: bolder" href="#">All Science</a>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <input type="checkbox" id="toggle-life" class="toggle" />
+                <label for="toggle-life">
+                  <span>Life</span>
+                  <img class="icon-plus" src="/assets/+.svg" alt="+" />
+                  <img class="icon-minus" src="/assets/-.svg" alt="-" />
+                </label>
+                <ul>
+                  <li><a href="#">Family & Parenting </a></li>
+                  <li><a href="#">Health & Wellness </a></li>
+                  <li><a href="#">Sex, Dating & Relationships </a></li>
+                  <li><a href="#">Sleep</a></li>
+                  <li><a href="#">Careers</a></li>
+                  <li><a href="#">Mental Health</a></li>
+                </ul>
+              </li>
+              <li>
+                <input type="checkbox" id="toggle-social-good" class="toggle" />
+                <label for="toggle-social-good">
+                  <span>Social Good</span>
+                  <img class="icon-plus" src="/assets/+.svg" alt="+" />
+                  <img class="icon-minus" src="/assets/-.svg" alt="-" />
+                </label>
+                <ul>
+                  <li><a href="#">Activism</a></li>
+                  <li><a href="#">Gender</a></li>
+                  <li><a href="#">LGBTQ</a></li>
+                  <li><a href="#">Racial Justice </a></li>
+                  <li><a href="#">Sustainability</a></li>
+                  <li><a href="#">Politics</a></li>
+                  <li><a href="#">All Social Good</a></li>
+                </ul>
+              </li>
+              <li>
+                <input
+                  type="checkbox"
+                  id="toggle-entertainment"
+                  class="toggle"
+                />
+                <label for="toggle-entertainment">
+                  <span>Entertainment</span>
+                  <img class="icon-plus" src="/assets/+.svg" alt="+" />
+                  <img class="icon-minus" src="/assets/-.svg" alt="-" />
+                </label>
+                <ul>
+                  <li><a href="#">Games</a></li>
+                  <li><a href="#">Movies</a></li>
+                  <li><a href="#">Podcasts</a></li>
+                  <li><a href="#">TV Shows </a></li>
+                  <li><a href="#">Watch Guides </a></li>
+                  <li><a href="#">All Entertainment</a></li>
+                </ul>
+              </li>
+              <li>
+                <input
+                  type="checkbox"
+                  id="toggle-slop-the-best"
+                  class="toggle"
+                />
+                <label for="toggle-slop-the-best">
+                  <span>Slop The Best</span>
+                  <img class="icon-plus" src="/assets/+.svg" alt="+" />
+                  <img class="icon-minus" src="/assets/-.svg" alt="-" />
+                </label>
+                <ul>
+                  <li><a href="#">Laptops</a></li>
+                  <li><a href="#">Budget Laptops</a></li>
+                  <li><a href="#">Dating Apps </a></li>
+                  <li><a href="#">Sexting Apps </a></li>
+                  <li><a href="#">Hookup Apps </a></li>
+                  <li><a href="#">VPNs</a></li>
+                  <li><a href="#">Robot Vaccuums </a></li>
+                  <li><a href="#">Robot Vaccum & Mop </a></li>
+                  <li><a href="#">Headphones</a></li>
+                  <li><a href="#">Speakers</a></li>
+                  <li><a href="#">Kindles</a></li>
+                  <li><a href="#">Gift Guides </a></li>
+                  <li><a href="#">Mashable Choice </a></li>
+                  <li><a href="#">Mashable Selects </a></li>
+                  <li><a href="#">All Sex, Dating & Relationships </a></li>
+                  <li><a href="#">All Laptops </a></li>
+                  <li><a href="#">All Headphones </a></li>
+                  <li><a href="#">All Robot Vacuums </a></li>
+                  <li><a href="#">All VPN </a></li>
+                  <li><a href="#">All Shopping</a></li>
+                </ul>
+              </li>
+              <li>
+                <input type="checkbox" id="toggle-games" class="toggle" />
+                <label for="toggle-games">
+                  <a href="">Games</a>
+                </label>
+              </li>
+              <li>
+                <input
+                  type="checkbox"
+                  id="toggle-product-reviews"
+                  class="toggle"
+                />
+                <label for="toggle-product-reviews">
+                  <span>Product Reviews</span>
+                  <img class="icon-plus" src="/assets/+.svg" alt="+" />
+                  <img class="icon-minus" src="/assets/-.svg" alt="-" />
+                </label>
+                <ul>
+                  <li><a href="#">Adult Friend Finder </a></li>
+                  <li><a href="#">Bumble Premium </a></li>
+                  <li><a href="#">Tinder Platinum </a></li>
+                  <li><a href="#">Kindle Paperwhite </a></li>
+                  <li><a href="#">PS5 vs PS5 Slim </a></li>
+                  <li><a href="#">All Reviews </a></li>
+                  <li><a href="#">All Shopping</a></li>
+                </ul>
+              </li>
+              <li>
+                <input type="checkbox" id="toggle-deals" class="toggle" />
+                <label for="toggle-deals">
+                  <a href="#">Deals</a>
+                </label>
+              </li>
+              <li>
+                <input type="checkbox" id="toggle-newsletters" class="toggle" />
+                <label for="toggle-newsletters">
+                  <a href="#">Newsletters</a>
+                </label>
+              </li>
+              <li>
+                <input type="checkbox" id="toggle-series" class="toggle" />
+                <label for="toggle-series">
+                  <span>Series</span>
+                  <img class="icon-plus" src="/assets/+.svg" alt="+" />
+                  <img class="icon-minus" src="/assets/-.svg" alt="-" />
+                </label>
+                <ul>
+                  <li><a href="#">AI at School </a></li>
+                  <li><a href="#">Look Up</a></li>
+                  <li>
+                    <a href="#">Mashable's Best: E-readers, robovacs,...</a>
+                  </li>
+                  <li><a href="#">Mashable Selects</a></li>
+                  <li><a href="#">Say More</a></li>
+                  <li><a href="#">Gifts for Moms, Dads, and Grads </a></li>
+                  <li><a href="#">Creator Playbook </a></li>
+                  <li><a href="#">Mashable Readers' Choice</a></li>
+                  <li><a href="#">Safety Net </a></li>
+                  <li><a href="#">In My Bag </a></li>
+                  <li><a href="#">Creator Hub</a></li>
+                  <li><a href="#">Gift Ideas For Everyone On Your List</a></li>
+                  <li><a href="#">All Series</a></li>
+                </ul>
+              </li>
+              <li>
+                <input type="checkbox" id="toggle-video" class="toggle" />
+                <label for="toggle-video">
+                  <span>Video</span>
+                  <img class="icon-plus" src="/assets/+.svg" alt="+" />
+                  <img class="icon-minus" src="/assets/-.svg" alt="-" />
+                </label>
+                <ul>
+                  <li><a href="#">Mashable Shows</a></li>
+                  <li><a href="#">All Videos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

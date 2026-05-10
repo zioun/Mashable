@@ -1,0 +1,1443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      .container {
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 0px 20px;
+      }
+      .footer-mega-link-item-area {
+        margin-top: 20px;
+      }
+      .title-heading {
+        color: white;
+        text-decoration: none;
+        font-size: 24px;
+      }
+      .title-heading:hover {
+        color: #ffb800;
+      }
+
+      .footer-mega-link-item ul {
+        padding: 0px;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .footer-mega-link-item ul li a {
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .footer-mega-link-item ul li a:hover {
+        color: #8b8ce9;
+      }
+      .footer-social {
+        border-top: 1px solid #143052;
+        border-bottom: 1px solid #143052;
+        margin: 70px 0px;
+        padding: 50px 0px;
+      }
+      .footer-social ul {
+        padding: 0px;
+        list-style: none;
+      }
+      .footer-social ul li a {
+        color: white;
+        text-decoration: none;
+      }
+      /*  */
+      .footer-bottom-area {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+      }
+
+      .footer-bottom-area img {
+        flex: 1 1 0; /* sob image equal space pabe */
+        min-width: 0; /* important: jate shrink korte pare */
+        max-height: 40px;
+        width: 100%;
+        object-fit: contain;
+      }
+      .footer-bottom-area {
+        margin-top: 20px;
+      }
+      .footer-bottom-area img {
+        transition: 0.1s;
+      }
+
+      .footer-bottom-area-head:hover {
+        filter: brightness(0) saturate(100%) invert(64%) sepia(32%)
+          saturate(495%) hue-rotate(78deg) brightness(92%) contrast(92%);
+      }
+      .footer-bottom-cr-link {
+        display: flex;
+        gap: 50px;
+        margin-top: 25px;
+      }
+      .footer-bottom-cr-link ul {
+        display: flex;
+        gap: 20px;
+        padding: 0px;
+        list-style: none;
+      }
+      .footer-bottom-cr-link ul li a {
+        color: white;
+      }
+      .footer-bottom-cr-link .ad-choices {
+        display: flex;
+        gap: 5px;
+      }
+      .footer-bottom-area-mobile {
+        display: none;
+      }
+      .mobile-header{
+        display: none;
+      }
+
+      /* Mobile (≤ 950px) */
+      @media (max-width: 950px) {
+        .footer-social-link {
+          flex-direction: column;
+        }
+        .footer-social-icon {
+          flex-wrap: wrap;
+        }
+        .footer-bottom-cr-link-logo-area {
+          flex-direction: column;
+          align-items: start !important;
+        }
+        .footer-bottom-cr-link {
+          flex-direction: column;
+          gap: 20px;
+        }
+        .footer-mega-link-item-area {
+          display: none !important;
+        }
+        .footer-bottom-cr-link ul {
+          flex-direction: column;
+        }
+        .footer-bottom-area-mobile {
+          display: flex;
+          align-items: center;
+          gap: 50px;
+          flex-direction: column;
+          justify-content: center;
+        }
+        .footer-bottom-area-mobile {
+          margin-top: 20px;
+        }
+        .footer-bottom-area-mobile img {
+          transition: 0.1s;
+        }
+        .footer-bottom-area-mobile-head {
+          transition: filter 0.3s ease;
+        }
+
+        .footer-bottom-area-mobile-head:hover {
+          filter: brightness(0) saturate(100%) invert(64%) sepia(32%)
+            saturate(495%) hue-rotate(78deg) brightness(92%) contrast(92%);
+        }
+        .footer-bottom-area {
+          display: none !important;
+        }
+        .footer-bottom-area-mobile {
+          border-bottom: 1px solid #143052;
+          padding-bottom: 30px;
+        }
+        .footer-social {
+          margin-bottom: 0px;
+        }
+        .footer-bottom-cr {
+          margin-top: 30px !important;
+        }
+        .footer-social {
+          margin: 30px 0px;
+          padding: 30px 0px !important;
+        }
+        /* footer dropdown menu  */
+        .desktop-header {
+          display: none;
+        }
+        .mobile-header {
+          display: block;
+        }
+
+        /* MENU STYLE */
+        .menu {
+          width: 100%;
+          margin: 0px;
+        }
+
+        .menu li {
+          list-style: none;
+          margin-bottom: 5px;
+        }
+
+        /* hide checkbox */
+        .menu li input {
+          display: none;
+        }
+
+        /* label (main menu) */
+        .menu li label {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          cursor: pointer;
+          color: white;
+          font-size: 16px;
+          padding: 10px;
+          border-top: 1px solid #383a42;
+        }
+
+        /* SUBMENU */
+        .submenu {
+          display: none;
+          padding: 20px 5px !important;
+          border-top: 1px solid #383a42;
+        }
+        .submenu li a {
+          color: white;
+          text-decoration: none;
+          display: block;
+          padding: 5px 10px;
+          font-size: 13px !important;
+        }
+
+        /* SHOW SUBMENU */
+        .menu li input:checked ~ .submenu {
+          display: block;
+        }
+
+        /* ARROW */
+        .arrow::after {
+          content: "";
+          display: inline-block;
+          width: 6px;
+          height: 6px;
+          border-right: 2px solid white;
+          border-bottom: 2px solid white;
+          transform: rotate(45deg); /* down */
+          transition: 0.3s;
+        }
+
+        /* ARROW UP WHEN OPEN */
+        .menu li input:checked + label .arrow::after {
+          transform: rotate(-135deg); /* up */
+        }
+        .menu label {
+          font-family: "suisseintlSemibold";
+          font-weight: 600 !important;
+          font-size: 18px !important;
+        }
+        .submenu li {
+          font-family: "suisseintlSemibold";
+          font-weight: 400;
+          font-size: 16px;
+        }
+        .menu{
+          padding: 0px !important;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+        }
+        .menu li label{
+          text-transform: uppercase !important;
+          border: none;
+        }
+        .footer-social{
+          margin-top: 0px;
+        }
+        .submenu{
+          border: none;
+        }
+      }
+    </style>
+    <section style="background-color: #0a1829">
+      <div style="padding: 43px 0px">
+        <div class="container">
+          <div>
+            <img width="51px" src="/assets/white icon.svg" alt="" />
+          </div>
+          <div
+            class="mm-bar mobile-header"
+          >
+            <div>
+              <div
+                style="display: flex; gap: 20px; width: 100%; padding: 35px 0px"
+              >
+                <div style="width: 100%; color: white">
+                  <div style="align-items: center">
+                    <div
+                      style="
+                        display: flex;
+                        gap: 20px;
+                        justify-content: space-between;
+                        flex-direction: column;
+                      "
+                      class="mega-menu"
+                    >
+                      <ul class="menu">
+                        <li>
+                          <input type="checkbox" id="m1" />
+                          <label for="m1">
+                            Trending <span class="arrow"></span>
+                          </label>
+
+                          <ul class="submenu">
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/rayneo-air-4-pro-hdr10-smart-glasses-ces/"
+                                >I wore the world's first HDR10 smart glasses
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/tcl-note-a1-nxtpaper-ces/"
+                                >TCL's new E Ink tablet beats the Remarkable and
+                                Kindle
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/anker-wireless-chargers-ces-2026/"
+                                >Anker's new charger is one of the most unique
+                                I've ever seen
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/home-and-office/best-laptop-cooling-pad/"
+                                >Best laptop cooling pads
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-flip-phone/"
+                                >Best flip phones
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/home-and-office/home-entertainment/roku-tv-vs-fire-stick/"
+                                >Roku TV vs Fire Stick
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/apple-airpods-pro-3-vs-samsung-galaxy-buds-3-pro/"
+                                >Galaxy Buds 3 Pro vs Apple AirPods Pro 3
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/m5-macbook-pro-vs-m4-macbook-air/"
+                                >M5 MacBook Pro vs M4 MacBook Air
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/linux-mint-vs-zorin-os-i-compared-the-two-windows-alternatives-and-heres-my-advice/"
+                                >Linux Mint vs Zorin OS
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/android-phone-clear-cache-refresh-routine/"
+                                >4 quick steps to make your Android phone run
+                                like new again
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/how-much-ram-does-your-linux-pc-need-2026/"
+                                >How much RAM does your Linux PC need
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/how-to-clear-android-phone-cache-2026/"
+                                >How to clear your Android phone cache
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/home-and-office/home-entertainment/how-to-disable-acr-on-tv/"
+                                >How to disable ACR on your TV
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/how-to-turn-on-private-dns-mode-on-android-phone/"
+                                >How to turn on Private DNS mode on Android
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/zdnet-recommends/"
+                                >ZDNET Recommends
+                              </a>
+                            </li>
+                          </ul>
+                        </li>
+
+                        <li>
+                          <input type="checkbox" id="m2" />
+                          <label for="m2">
+                            tech <span class="arrow"></span>
+                          </label>
+
+                          <ul class="submenu">
+                            <li>
+                              <a href="https://www.zdnet.com/topic/gaming/"
+                                >Gaming</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/headphones/"
+                                >Headphones</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/laptops/"
+                                >Laptops</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/mobile-accessories/"
+                                >Mobile Accessories</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/networking/"
+                                >Networking</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/pcs/">PCs</a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/printers/"
+                                >Printers</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/smartphones/"
+                                >Smartphones</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/smart-watches/"
+                                >Smart Watches
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/speakers/"
+                                >Speakers</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/streaming-devices/"
+                                >Streaming Devices
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/video-streaming-services/"
+                                >Streaming Services
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/tablets/"
+                                >Tablets
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/tvs/"
+                                >TVs
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/wearables/"
+                                >Wearables</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/kitchen-household/"
+                                >Kitchen & Household
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/office-furniture/"
+                                >Office Furniture
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/office-hardware-appliances/"
+                                >Office Hardware & Appliances
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/smart-home/"
+                                >Smart Home
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/smart-lighting/"
+                                >Smart Lighting
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/yard-outdoors/"
+                                >Yard & Outdoors
+                              </a>
+                            </li>
+                          </ul>
+                        </li>
+                        <li>
+                          <input type="checkbox" id="m3" />
+                          <label for="m3">
+                            innovation <span class="arrow"></span>
+                          </label>
+
+                          <ul class="submenu">
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/artificial-intelligence/"
+                                >Artificial Intelligence
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/ar-vr/"
+                                >AR + VR
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/cloud/"
+                                >Cloud</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/digital-transformation/"
+                                >Digital Transformation
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/energy/"
+                                >Energy</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/robotics/"
+                                >Robotics</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/sustainability/"
+                                >Sustainability
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/transportation/"
+                                >Transportation</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/work-life/"
+                                >Work Life
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/accelerate-your-tech-game/"
+                                >Accelerate your tech game | Paid Content</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/how-the-new-space-race-will-drive-innovation/"
+                                >How the New Space Race Will Drive Innovation
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/how-the-metaverse-will-change-the-future-of-work-and-society/"
+                                >How the metaverse will change the future of
+                                work and society
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/managing-the-multicloud/"
+                                >Managing the Multicloud
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/the-future-of-the-internet/"
+                                >The Future of the Internet
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/the-new-rules-of-work/"
+                                >The New Rules of Work
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/the-tech-trends-to-watch-in-2023/"
+                                >The Tech Trends to Watch in 2023
+                              </a>
+                            </li>
+                          </ul>
+                        </li>
+                        <li>
+                          <input type="checkbox" id="m4" />
+                          <label for="m4">
+                            business <span class="arrow"></span>
+                          </label>
+
+                          <ul class="submenu">
+                            <li>
+                              <a href="https://www.zdnet.com/topic/business/"
+                                >See all Business
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/amazon/"
+                                >Amazon</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/apple/"
+                                >Apple</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/developer/"
+                                >Developer</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/e-commerce/"
+                                >E-Commerce
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/edge-computing/"
+                                >Edge Computing
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/enterprise-software/"
+                                >Enterprise Software
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/executive/"
+                                >Executive</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/google/"
+                                >Google</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/microsoft/"
+                                >Microsoft</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/professional-development/"
+                                >Professional Development
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/social-media/"
+                                >Social Media
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/smb/">SMB</a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/windows/"
+                                >Windows</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/how-ai-is-transforming-organizations-everywhere/"
+                                >How AI is transforming organizations everywhere
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/the-intersection-of-generative-ai-and-engineering/"
+                                >The intersection of generative AI and
+                                engineering
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/software-development-emerging-trends-and-changing-roles/"
+                                >Software development: Emerging trends and
+                                changing roles
+                              </a>
+                            </li>
+                          </ul>
+                        </li>
+                        <li>
+                          <input type="checkbox" id="m5" />
+                          <label for="m5">
+                            security <span class="arrow"></span>
+                          </label>
+
+                          <ul class="submenu">
+                            <li>
+                              <a href="https://www.zdnet.com/topic/security/">
+                                See all Security</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/cyber-threats/"
+                                >Cyber Threats</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/password-manager/"
+                                >Password Manager</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/ransomware/"
+                                >Ransomware</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/vpn/">VPN</a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/cybersecurity-lets-get-tactical/"
+                                >Cybersecurity: Let's get tactical</a
+                              >
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/cybersecurity-lets-get-tactical/"
+                                >Securing the Cloud
+                              </a>
+                            </li>
+                          </ul>
+                        </li>
+                        <li>
+                          <input type="checkbox" id="m6" />
+                          <label for="m6">
+                            advice <span class="arrow"></span>
+                          </label>
+
+                          <ul class="submenu">
+                            <li>
+                              <a href="https://www.zdnet.com/deals/">Deals</a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/how-to/">How-to</a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/product-comparisons/"
+                                >Product Comparisons
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/product-spotlights/"
+                                >Product Spotlights</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/reviews/"
+                                >Reviews</a
+                              >
+                            </li>
+                          </ul>
+                        </li>
+                        <li>
+                          <input type="checkbox" id="m7" />
+                          <label for="m7">
+                            buying guides <span class="arrow"></span>
+                          </label>
+
+                          <ul class="submenu">
+                            <li>
+                              <a href="https://www.zdnet.com/best-products/"
+                                >See all Buying Guides
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-samsung-phone/"
+                                >Best Samsung phones
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-android-phone/"
+                                >Best Android phones
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-smart-ring/"
+                                >Best smart rings
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-blood-pressure-watch/"
+                                >Best blood pressure watches
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-headphones-for-sleeping/"
+                                >Best headphones for sleeping
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/home-and-office/kitchen-household/best-robot-vacuum-mop/"
+                                >Best robot vacuum mops
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-web-hosting/"
+                                >Best web hosting services
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-travel-vpn/"
+                                >Best travel VPNs
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/article/best-vpn/"
+                                >Best VPNs
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-ai-image-generator/"
+                                >Best AI image generators
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-ai-chatbot/"
+                                >Best AI chatbots
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/home-and-office/home-entertainment/best-75-inch-tv/"
+                                >Best 75-inch TVs
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-phone/"
+                                >Best smartphones
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-iphone/"
+                                >Best iPhones
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-magsafe-battery/"
+                                >Best MagSafe battery packs
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-smart-notebook/"
+                                >Best digital notebooks
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/home-and-office/home-entertainment/best-tv-antenna/"
+                                >Best TV antennas
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/home-and-office/home-entertainment/best-tv/"
+                                >Best TVs
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-laptop/"
+                                >Best laptops
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-tablet/"
+                                >Best tablets
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-smartwatch/"
+                                >Best smartwatches
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/article/best-headphones/"
+                                >Best headphones
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/home-and-office/home-entertainment/best-live-tv-streaming-service/"
+                                >Best live TV streaming services
+                              </a>
+                            </li>
+                          </ul>
+                        </li>
+                        <li>
+                          <input type="checkbox" id="m8" />
+                          <label for="m8">
+                            more <span class="arrow"></span>
+                          </label>
+
+                          <ul class="submenu">
+                            <li>
+                              <a href="https://www.zdnet.com/topic/"
+                                >See all Topics</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/finance/"
+                                >Finance</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/education/"
+                                >Education</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/topic/health/"
+                                >Health
+                              </a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/topic/?filter=special-features"
+                                >Special Features</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/in-depth/"
+                                >ZDNET In Depth</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/zdnet-recommends/"
+                                >ZDNET Recommends</a
+                              >
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/newsletters/"
+                                >Newsletters
+                              </a>
+                            </li>
+                            <li>
+                              <a href="https://www.zdnet.com/video/">Videos</a>
+                            </li>
+                            <li>
+                              <a
+                                href="https://www.zdnet.com/editorial-guidelines/"
+                                >Editorial Guidelines</a
+                              >
+                            </li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="footer-mega-link-item-area"
+            style="
+              display: flex;
+              color: white;
+              justify-content: space-between;
+              gap: 20px;
+            "
+          >
+            <div class="footer-mega-link-item">
+              <div>
+                <a class="title-heading" href="#"><h3>TECH</h3></a>
+                <ul>
+                  <li><a href="#">Android</a></li>
+                  <li><a href="#">Antivirus</a></li>
+                  <li><a href="#">Apple</a></li>
+                  <li><a href="#">Artificial Intelligence</a></li>
+                  <li><a href="#">Cameras</a></li>
+                  <li><a href="#">Creative Software</a></li>
+                  <li><a href="#">Cryptocurrency</a></li>
+                  <li><a href="#">Desktops</a></li>
+                  <li><a href="#">Gaming Consoles</a></li>
+                  <li><a href="#">Headphones</a></li>
+                  <li><a href="#">Laptops</a></li>
+                  <li><a href="#">Microsoft</a></li>
+                  <li><a href="#">Mobile</a></li>
+                  <li><a href="#">Productivity</a></li>
+                  <li><a href="#">Smart Home</a></li>
+                  <li><a href="#">Social Media</a></li>
+                  <li><a href="#">Speakers</a></li>
+                  <li><a href="#">Tablets</a></li>
+                  <li><a href="#">Tech Industry</a></li>
+                  <li><a href="#">TikTok</a></li>
+                  <li><a href="#">Transportation</a></li>
+                  <li><a href="#">TVs</a></li>
+                  <li><a href="#">VPN</a></li>
+                  <li><a href="#">Wifi/Routers</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-mega-link-item">
+              <div>
+                <a class="title-heading" href="#"><h3>SCIENCE</h3></a>
+                <ul>
+                  <li><a href="#">Animals</a></li>
+                  <li><a href="#">Climate Change</a></li>
+                  <li><a href="#">Environment</a></li>
+                  <li><a href="#">NASA</a></li>
+                  <li><a href="#">Rocket Launches</a></li>
+                  <li><a href="#">Space</a></li>
+                </ul>
+              </div>
+              <div style="margin-top: 70px">
+                <a class="title-heading" href="#"><h3>GAMES</h3></a>
+                <ul>
+                  <li><a href="#">Arcade</a></li>
+                  <li><a href="#">Card</a></li>
+                  <li><a href="#">Casino</a></li>
+                  <li><a href="#">Connections</a></li>
+                  <li><a href="#">Daily</a></li>
+                  <li><a href="#">Puzzles</a></li>
+                  <li><a href="#">Strands</a></li>
+                  <li><a href="#">Word</a></li>
+                  <li><a href="#">Wordle</a></li>
+                </ul>
+              </div>
+              <div style="margin-top: 70px">
+                <a class="title-heading" href="#"><h3>SOCIAL GOOD</h3></a>
+              </div>
+              <div style="margin-top: 70px">
+                <a class="title-heading" href="#"><h3>DEALS</h3></a>
+                <ul>
+                  <li><a href="#">How we Select Deals</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-mega-link-item">
+              <div>
+                <a class="title-heading" href="#"><h3>ENTERTAINMENT</h3></a>
+                <ul>
+                  <li><a href="#">DC Comics</a></li>
+                  <li><a href="#">Disney</a></li>
+                  <li><a href="#">HBO</a></li>
+                  <li><a href="#">Hulu</a></li>
+                  <li><a href="#">Marvel</a></li>
+                  <li><a href="#">Movies</a></li>
+                  <li><a href="#">Music</a></li>
+                  <li><a href="#">Peacock</a></li>
+                  <li><a href="#">Pixar</a></li>
+                  <li><a href="#">Podcasts</a></li>
+                  <li><a href="#">Streaming</a></li>
+                  <li><a href="#">TV Shows </a></li>
+                  <li><a href="#">True Crime</a></li>
+                </ul>
+              </div>
+              <div style="margin-top: 70px">
+                <a class="title-heading" href="#"><h3>LIFE</h3></a>
+                <ul>
+                  <li><a href="#">Careers</a></li>
+                  <li><a href="#">Digital Culture</a></li>
+                  <li><a href="#">Education</a></li>
+                  <li><a href="#">Family & Parenting</a></li>
+                  <li><a href="#">Health & Wellness</a></li>
+                  <li><a href="#">House & Home</a></li>
+                  <li><a href="#">Mental Health </a></li>
+                  <li><a href="#">Sex, Dating & Relationships</a></li>
+                  <li><a href="#">Sleep</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-mega-link-item">
+              <div>
+                <a class="title-heading" href="#"><h3>SHOP THE BEST</h3></a>
+                <ul>
+                  <li><a href="#">All Beauty</a></li>
+                  <li><a href="#">All Earbuds</a></li>
+                  <li><a href="#">All Kitchen</a></li>
+                  <li><a href="#">All Robot Vacuums</a></li>
+                  <li><a href="#">Bluetooth Speakers </a></li>
+                  <li><a href="#">Budget Laptops</a></li>
+                  <li><a href="#">Dating Apps</a></li>
+                  <li><a href="#">E-Readers</a></li>
+                  <li><a href="#">Gift Guides</a></li>
+                  <li><a href="#">Headphones</a></li>
+                  <li><a href="#">Hookup Apps</a></li>
+                  <li><a href="#">iPads </a></li>
+                  <li><a href="#">Kindles</a></li>
+                  <li><a href="#">Laptops </a></li>
+                  <li><a href="#">Mashable Choice</a></li>
+                  <li><a href="#">Mashable Selects</a></li>
+                  <li><a href="#">Speakers</a></li>
+                  <li><a href="#">Sexting Apps</a></li>
+                  <li><a href="#">Macbooks</a></li>
+                  <li><a href="#">Robot Vaccuums </a></li>
+                  <li><a href="#">Robot Vaccum & Mop </a></li>
+                  <li><a href="#">VPNs</a></li>
+                  <li><a href="#">Windows Laptops</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-mega-link-item">
+              <div>
+                <a class="title-heading" href="#"><h3>REVIEWS</h3></a>
+                <ul>
+                  <li><a href="#">Adult Friend Finder</a></li>
+                  <li><a href="#">Bumble Premium</a></li>
+                  <li><a href="#">Kindle Paperwhite</a></li>
+                  <li><a href="#">PS5 vs PS5 Slim</a></li>
+                  <li><a href="#">Tinder Platinum</a></li>
+                </ul>
+              </div>
+              <div style="margin-top: 70px">
+                <a class="title-heading" href="#"><h3>EVENTS</h3></a>
+                <ul>
+                  <li><a href="#">Black Friday</a></li>
+                  <li><a href="#">CES</a></li>
+                  <li><a href="#">Cyber Monday</a></li>
+                  <li><a href="#">Prime Day</a></li>
+                  <li><a href="#">Samsung Galaxy Unpacked</a></li>
+                  <li><a href="#">WWDC</a></li>
+                </ul>
+              </div>
+              <div style="margin-top: 70px">
+                <a class="title-heading" href="#"><h3>VIDEOS</h3></a>
+              </div>
+            </div>
+          </div>
+          <div class="footer-social">
+            <div>
+              <ul
+                class="footer-social-link"
+                style="display: flex; gap: 30px; font-weight: bold"
+              >
+                <li><a href="#">Android</a></li>
+                <li><a href="#">Antivirus</a></li>
+                <li><a href="#">Apple</a></li>
+                <li><a href="#">Artificial Intelligence</a></li>
+                <li><a href="#">Cameras</a></li>
+                <li><a href="#">Creative Software</a></li>
+                <li><a href="#">Cryptocurrency</a></li>
+                <li><a href="#">Desktops</a></li>
+              </ul>
+              <ul
+                class="footer-social-icon"
+                style="display: flex; gap: 25px; margin-top: 30px"
+              >
+                <li>
+                  <a href="#"
+                    ><img width="20px" src="/assets/fb.svg" alt=""
+                  /></a>
+                </li>
+                <li>
+                  <a href="#"
+                    ><img width="20px" src="/assets/x.svg" alt=""
+                  /></a>
+                </li>
+                <li>
+                  <a href="#"
+                    ><img width="20px" src="/assets/ig.svg" alt=""
+                  /></a>
+                </li>
+                <li>
+                  <a href="#"
+                    ><img width="20px" src="/assets/yt.svg" alt=""
+                  /></a>
+                </li>
+                <li>
+                  <a href="#"
+                    ><img width="20px" src="/assets/pin.svg" alt=""
+                  /></a>
+                </li>
+                <li>
+                  <a href="#"
+                    ><img width="20px" src="/assets/tiktok.svg" alt=""
+                  /></a>
+                </li>
+                <li>
+                  <a href="#"
+                    ><img width="20px" src="/assets/flipboard.svg" alt=""
+                  /></a>
+                </li>
+                <li>
+                  <a href="#"
+                    ><img width="20px" src="/assets/linkedin.svg" alt=""
+                  /></a>
+                </li>
+                <li>
+                  <a href="#"
+                    ><img width="20px" src="/assets/rss.svg" alt=""
+                  /></a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div
+            class="footer-bottom-area"
+            style="
+              display: flex;
+              border-bottom: 1px solid #143052;
+              padding-bottom: 70px;
+            "
+          >
+            <!-- Left -->
+            <div class="footer-bottom-area-left" style="flex: 0 0 auto">
+              <a href="https://ziffmedia.com/"
+                ><img
+                  class="footer-bottom-area-head"
+                  style="
+                    border-right: 1px solid rgb(255, 255, 255);
+                    padding-right: 20px;
+                    max-width: 120px;
+                  "
+                  src="/assets/Ziff Davis.svg"
+                  alt=""
+              /></a>
+            </div>
+
+            <!-- Right -->
+            <div
+              class="footer-bottom-area-right"
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                justify-content: left;
+                width: 100%;
+                column-gap: 75px;
+                row-gap: 30px;
+              "
+            >
+              <a href="https://www.cnet.com/"
+                ><img style="max-width: 63px" src="/assets/CNET.svg" alt=""
+              /></a>
+              <a href="https://www.zdnet.com/"
+                ><img style="max-width: 78px" src="/assets/ZDNET.svg" alt=""
+              /></a>
+              <a href="https://www.pcmag.com/"
+                ><img style="max-width: 64px" src="/assets/PC MAG.svg" alt=""
+              /></a>
+              <a href="https://www.mashable.com/"
+                ><img style="max-width: 95px" src="/assets/Mashable.svg" alt=""
+              /></a>
+              <a href="https://www.askmen.com/"
+                ><img style="max-width: 87px" src="/assets/askmen.svg" alt=""
+              /></a>
+              <a href="https://www.extremetech.com/"
+                ><img
+                  style="max-width: 110px"
+                  src="/assets/EXTREMETECH.svg"
+                  alt=""
+              /></a>
+              <a href="https://www.ign.com/"
+                ><img style="max-width: 60px" src="/assets/IGN.svg" alt=""
+              /></a>
+              <a href="https://www.speedtest.net/"
+                ><img
+                  style="max-width: 105px"
+                  src="/assets/SPEEDTEST.svg"
+                  alt=""
+              /></a>
+            </div>
+          </div>
+          <div style="margin-bottom: 40px" class="footer-bottom-area-mobile">
+            <div
+              style="
+                border-bottom: 1px solid #143052;
+                padding-bottom: 20px;
+                width: 100%;
+                margin: 0 auto;
+                display: flex;
+                justify-content: center;
+              "
+              class="footer-bottom-area-img-mobile"
+            >
+              <a href="https://ziffmedia.com/">
+                <img
+                  class="footer-bottom-area-mobile-head"
+                  style="max-width: 50px"
+                  src="https://s3.pushplanet.com/users/e06e83d1689a4bba9b6ee1cbed8a80cc/uploads/5808302fd0ca41e7ad90cf9d88db9ff0/ZiffDavis.svg"
+                  alt=""
+                />
+              </a>
+            </div>
+            <div
+              class="footer-bottom-area-imgs-mobile"
+              style="
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+                justify-items: center;
+                align-items: center;
+                margin-top: -20px;
+              "
+            >
+              <a href="https://www.cnet.com/">
+                <img
+                  style="max-width: 60px; width: 100%"
+                  src="https://s3.pushplanet.com/users/e06e83d1689a4bba9b6ee1cbed8a80cc/uploads/08a712098db146abaad33a78e3fef40f/CNET.svg"
+                  alt=""
+                />
+              </a>
+              <a href="https://www.zdnet.com/"
+                ><img
+                  style="max-width: 80px; width: 100%"
+                  src="https://s3.pushplanet.com/users/e06e83d1689a4bba9b6ee1cbed8a80cc/uploads/0a1c83cc608d4d88a2f7f51d87e53f06/ZDNET.svg"
+                  alt=""
+              /></a>
+              <a href="https://www.pcmag.com/"
+                ><img
+                  style="max-width: 63px; width: 100%"
+                  src="https://s3.pushplanet.com/users/e06e83d1689a4bba9b6ee1cbed8a80cc/uploads/33507f82965541c499669486702f2d15/PCMAG.svg"
+                  alt=""
+              /></a>
+              <a href="https://www.mashable.com/">
+                <img
+                  style="max-width: 95px; width: 100%"
+                  src="https://s3.pushplanet.com/users/e06e83d1689a4bba9b6ee1cbed8a80cc/uploads/7d4e534fac674c94837e0917f618d7c8/Mashable.svg"
+                  alt=""
+                />
+              </a>
+              <a href="https://www.askmen.com/">
+                <img
+                  style="max-width: 90px; width: 100%"
+                  src="https://s3.pushplanet.com/users/e06e83d1689a4bba9b6ee1cbed8a80cc/uploads/9f5810691c284f709f7f3bc290e26a2a/askmen.svg"
+                  alt=""
+                />
+              </a>
+              <a href="https://www.extremetech.com/">
+                <img
+                  style="max-width: 112px; width: 100%"
+                  src="https://s3.pushplanet.com/users/e06e83d1689a4bba9b6ee1cbed8a80cc/uploads/11403ee612084dbf8e32262db61d46d2/EXTREMETECH.svg"
+                  alt=""
+                />
+              </a>
+              <a href="https://www.ign.com/">
+                <img
+                  style="max-width: 63px; width: 100%"
+                  src="https://s3.pushplanet.com/users/e06e83d1689a4bba9b6ee1cbed8a80cc/uploads/efb0bf1c909846b4960a7cb5d57178b5/IGN.svg"
+                  alt=""
+                />
+              </a>
+              <a href="https://www.speedtest.net/">
+                <img
+                  style="max-width: 100px; width: 100%"
+                  src="https://s3.pushplanet.com/users/e06e83d1689a4bba9b6ee1cbed8a80cc/uploads/c62f99789cde43c785ad01e63314c2cb/SPEEDTEST.svg"
+                  alt=""
+                />
+              </a>
+            </div>
+          </div>
+          <div class="footer-bottom-cr" style="margin-top: 70px">
+            <div>
+              <p style="color: white">
+                ©2005–2026 Mashable, Inc., a Ziff Davis company. All Rights
+                Reserved.
+              </p>
+              <p style="color: white">
+                Mashable is a registered trademark of Ziff Davis and may not be
+                used by third parties without express written permission.
+              </p>
+            </div>
+            <div class="footer-bottom-cr-link">
+              <div>
+                <ul>
+                  <li><a href="#">About Ziff Davis</a></li>
+                  <li><a href="#">About Ziff Davis</a></li>
+                  <li><a href="#">About Ziff Davis</a></li>
+                  <li><a href="#">About Ziff Davis</a></li>
+                  <li><a href="#">About Ziff Davis</a></li>
+                  <li><a href="#">About Ziff Davis</a></li>
+                </ul>
+              </div>
+              <div
+                class="footer-bottom-cr-link-logo-area"
+                style="display: flex; align-items: center; gap: 20px"
+              >
+                <div class="ad-choices">
+                  <img width="15px" src="/assets/download (10).svg" alt="" />
+                  <a style="color: white; text-decoration: none" href="#"
+                    >AdChoices</a
+                  >
+                </div>
+                <div class="bbb">
+                  <img src="/assets/download (9).svg" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

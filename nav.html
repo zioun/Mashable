@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  /* ── Reset ── */
+  ul { list-style: none; padding: 0; margin: 0; }
+
+  /* ── Hide the checkbox ── */
+  .toggle { display: none; }
+
+  /* ── Sub-menu: default লুকানো ── */
+  li ul {
+    display: none;
+  }
+
+  /* ── Checkbox checked হলে sub-menu দেখাবে ── */
+  .toggle:checked ~ ul {
+    display: block;
+  }
+
+  /* ── + icon লুকাও checked হলে, - icon দেখাও ── */
+  .toggle:checked ~ label .icon-plus  { display: none; }
+  .toggle:checked ~ label .icon-minus { display: inline; }
+
+  .icon-minus { display: none; }
+
+  /* ── Label কে link-এর মতো বানানো ── */
+  label {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  label img {
+    width: 14px;
+    height: 14px;
+  }
+</style>
+</head>
+<body>
+
+<ul style="padding: 0px">
+
+  <!-- ১. + / - সহ item (sub-menu নেই, শুধু আইকন toggle) -->
+  <li>
+    <input type="checkbox" id="toggle-mashable" class="toggle">
+    <a href="#">The Mashable 101</a>
+    <label for="toggle-mashable">
+      <img class="icon-plus"  src="/assets/+.svg" alt="+">
+      <img class="icon-minus" src="/assets/-.svg" alt="-">
+    </label>
+  </li>
+
+  <!-- ২. Sub-menu সহ item -->
+  <li>
+    <input type="checkbox" id="toggle-creator" class="toggle">
+    <label for="toggle-creator">
+      <a href="#">Creator Hub</a>
+      <img class="icon-plus"  src="/assets/+.svg" alt="+">
+      <img class="icon-minus" src="/assets/-.svg" alt="-">
+    </label>
+    <ul>
+      <li><a href="#">Item 1</a></li>
+      <li><a href="#">Item 2</a></li>
+      <li><a href="#">Item 3</a></li>
+      <li><a href="#">Item 4</a></li>
+      <li><a href="#">Item 5</a></li>
+      <li><a href="#">Item 6</a></li>
+    </ul>
+  </li>
+
+  <!-- বাকি সাধারণ items -->
+  <li><a href="#">Tech</a></li>
+  <li><a href="#">Science</a></li>
+  <li><a href="#">Life</a></li>
+  <li><a href="#">Social Good</a></li>
+  <li><a href="#">Entertainment</a></li>
+  <li><a href="#">Deals</a></li>
+  <li><a href="#">Shopping</a></li>
+  <li><a href="#">Games</a></li>
+
+</ul>
+
+</body>
+</html>
